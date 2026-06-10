@@ -1,55 +1,41 @@
-# Prerequisites
-*.d
+#include <stdio.h>
 
-# Object files
-*.o
-*.ko
-*.obj
-*.elf
+int main() {
+    int a[2][2], b[2][2], i, j, k, c[2][2] = {0};
 
-# Linker output
-*.ilk
-*.map
-*.exp
+    printf("Enter Matrix A:\n");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&a[i][j]);
 
-# Precompiled Headers
-*.gch
-*.pch
+    printf("Enter Matrix B:\n");
+    for(i=0;i<2;i++)
+        for(j=0;j<2;j++)
+            scanf("%d",&b[i][j]);
 
-# Libraries
-*.lib
-*.a
-*.la
-*.lo
+    printf("\nAddition:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++)
+            printf("%d ", a[i][j] + b[i][j]);
+        printf("\n");
+    }
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
+    printf("\nMultiplication:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++){
+            for(k=0;k<2;k++)
+                c[i][j] += a[i][k] * b[k][j];
+            printf("%d ", c[i][j]);
+        }
+        printf("\n");
+    }
 
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
+    printf("\nTranspose of Matrix A:\n");
+    for(i=0;i<2;i++){
+        for(j=0;j<2;j++)
+            printf("%d ", a[j][i]);
+        printf("\n");
+    }
 
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
-
-# Kernel Module Compile Results
-*.mod*
-*.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
-
-# debug information files
-*.dwo
+    return 0;
+}
